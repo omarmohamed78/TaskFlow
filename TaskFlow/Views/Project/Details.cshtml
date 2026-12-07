@@ -1,7 +1,9 @@
-﻿@model TaskFlow.Models.Project
+﻿@model TaskFlow.ViewModels.ProjectDetailsViewModel
 
-<h2>Project Details</h2>
+<h2>@Model.Name</h2>
+<p class="text-muted">@ViewBag.Subtitle</p>
 
-<h4>@Model.Name</h4>
-<h4>@Model.Description</h4>
-<h4>@Model.StartDate.ToString("yyyy-MM-dd")</h4>
+<h5>Description: @Model.Description</h5>
+<h5>Start date: @Model.StartDate.ToString("yyyy-MM-dd")</h5>
+<h5>Owner: @Model.OwnerName</h5>
+<h5>Tasks: @Model.TasksCount</h5>
