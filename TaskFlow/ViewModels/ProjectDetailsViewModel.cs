@@ -8,5 +8,6 @@
         public DateTime StartDate { get; set; }
         public string OwnerName { get; set; } = string.Empty;
         public int TasksCount { get; set; }
+        public List<TaskItemViewModel> Tasks { get; set; } = new();
     }
 }

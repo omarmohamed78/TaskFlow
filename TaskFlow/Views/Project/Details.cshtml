@@ -7,3 +7,39 @@
 <h5>Start date: @Model.StartDate.ToString("yyyy-MM-dd")</h5>
 <h5>Owner: @Model.OwnerName</h5>
 <h5>Tasks: @Model.TasksCount</h5>
+
+<hr />
+<h4>Tasks</h4>
+
+@if (Model.Tasks.Count == 0)
+{
+    <p class="text-muted">No tasks in this project yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due date</th>
+                <th>Assigned to</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model.Tasks)
+            {
+                <tr class="@(task.IsOverdue ? "table-danger" : "")">
+                    <td>@task.Title</td>
+                    <td>@task.Status</td>
+                    <td>@task.Priority</td>
+                    <td>@(task.DueDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                    <td>@task.AssignedToName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index">Back to projects</a>

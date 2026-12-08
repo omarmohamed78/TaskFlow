@@ -1,0 +1,79 @@
+﻿@model TaskFlow.ViewModels.DashboardViewModel
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row text-center mb-4">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h3>@Model.TotalProjects</h3><p class="mb-0">Projects</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h3>@Model.TotalTasks</h3><p class="mb-0">Total tasks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h3>@Model.ToDoCount</h3><p class="mb-0">To do</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h3>@Model.InProgressCount</h3><p class="mb-0">In progress</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h3>@Model.CompletedCount</h3><p class="mb-0">Completed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h3 class="text-danger">@Model.OverdueCount</h3><p class="mb-0">Overdue</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Overdue tasks</h4>
+
+@if (Model.OverdueTasks.Count == 0)
+{
+    <p class="text-muted">Nothing overdue. Good job!</p>
+}
+else
+{
+    <table class="table table-danger">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Due date</th>
+                <th>Assigned to</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model.OverdueTasks)
+            {
+                <tr>
+                    <td>@task.Title</td>
+                    <td>@task.Priority</td>
+                    <td>@task.DueDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@task.AssignedToName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
