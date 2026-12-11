@@ -67,5 +67,32 @@ namespace TaskFlow.Controllers
 
             return View(viewModel);
         }
+        // GET: Project/New
+        public IActionResult New()
+        {
+            return View(new ProjectCreateViewModel());
+        }
+
+        // POST: Project/SaveNew
+        [HttpPost]
+        public IActionResult SaveNew(ProjectCreateViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View("New", model);
+
+            var project = new Project
+            {
+                Name = model.Name,
+                Description = model.Description,
+                StartDate = model.StartDate,
+                OwnerId = 1
+            };
+
+            _context.Projects.Add(project);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Project created successfully";
+            return RedirectToAction("Index");
+        }
     }
 }
