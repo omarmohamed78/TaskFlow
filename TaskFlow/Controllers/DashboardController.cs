@@ -12,11 +12,11 @@ namespace TaskFlow.Controllers
         // GET: Dashboard/Index
         public IActionResult Index()
         {
-            var now = DateTime.UtcNow;
+            var today = DateTime.UtcNow.Date;
 
             var overdueTasks = _context.Tasks
                 .Where(t => t.DueDate != null
-                         && t.DueDate < now
+                         && t.DueDate < today
                          && t.Status != TaskItemStatus.Completed)
                 .Select(t => new TaskItemViewModel
                 {

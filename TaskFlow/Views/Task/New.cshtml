@@ -1,0 +1,51 @@
+﻿@model TaskFlow.ViewModels.TaskCreateViewModel
+@using TaskFlow.Models
+
+@{
+    ViewData["Title"] = "Create New Task";
+}
+
+<h2>Create New Task</h2>
+
+<form asp-controller="Task" asp-action="SaveNew" method="post">
+    <input type="hidden" asp-for="ProjectId" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Task Title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Priority" class="form-label"></label>
+        <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TaskPriority>()" class="form-select"></select>
+        <span asp-validation-for="Priority" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DueDate" class="form-label"></label>
+        <input asp-for="DueDate" type="date" class="form-control" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AssignedToId" class="form-label">Assigned To</label>
+        <select asp-for="AssignedToId" asp-items="Model.Users" class="form-select">
+            <option value="">-- Unassigned --</option>
+        </select>
+        <span asp-validation-for="AssignedToId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create Task</button>
+    <a asp-controller="Project" asp-action="Details" asp-route-id="@Model.ProjectId" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
