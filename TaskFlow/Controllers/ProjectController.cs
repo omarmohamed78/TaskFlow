@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using TaskFlow.Context;
 using TaskFlow.Models;
 using TaskFlow.ViewModels;
+using Microsoft.AspNetCore.Http;
 
 namespace TaskFlow.Controllers
 {
@@ -70,6 +71,9 @@ namespace TaskFlow.Controllers
         // GET: Project/New
         public IActionResult New()
         {
+            if (HttpContext.Session.GetInt32("UserId") == null)
+                return RedirectToAction("Login", "Account");
+
             return View(new ProjectCreateViewModel());
         }
 
@@ -77,6 +81,10 @@ namespace TaskFlow.Controllers
         [HttpPost]
         public IActionResult SaveNew(ProjectCreateViewModel model)
         {
+            var userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToAction("Login", "Account");
+
             if (!ModelState.IsValid)
                 return View("New", model);
 
@@ -85,7 +93,7 @@ namespace TaskFlow.Controllers
                 Name = model.Name,
                 Description = model.Description,
                 StartDate = model.StartDate,
-                OwnerId = 1
+                OwnerId = userId.Value
             };
 
             _context.Projects.Add(project);
